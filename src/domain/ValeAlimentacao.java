@@ -16,7 +16,7 @@ public class ValeAlimentacao extends Cartao{
     public void registrarGasto(double valor, String descricao, CategoriaDespesa categoria, LocalDate date) {
         if (valor <= 0) {
             throw new ValorInvalidoException("Valor inválido inserido!");
-        } else if (categoria.isAceitoNoVale() == false) {
+        } else if (!categoria.isAceitoNoVale()) {
             throw new CategoriaNaoPermitidaException("Método de pagamento não foi aceito");
         } else if (valor > saldo) {
             throw new SaldoInsuficienteException("Saldo insuficiente para a compra!");
