@@ -11,8 +11,9 @@ public class CartaoCredito extends Cartao{
     private double faturaAtual;
     private int diaFechamento;
 
-    public CartaoCredito(String nome, double saldo, double limiteTotal, int diaFechamento) {
-        super(nome, saldo);
+    public CartaoCredito(String nome, double limiteTotal, int diaFechamento) {
+        super(nome, 0);
+        this.saldo = limiteTotal;
         this.limiteTotal = limiteTotal;
         this.diaFechamento = diaFechamento;
     }

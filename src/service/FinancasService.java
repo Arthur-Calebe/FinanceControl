@@ -2,6 +2,7 @@ package service;
 
 import domain.Cartao;
 import domain.Transacao;
+import domain.enums.CategoriaDespesa;
 import domain.enums.TipoTransacao;
 import exception.ValorInvalidoException;
 
@@ -34,6 +35,21 @@ public class FinancasService {
         cartao.registrarReceita(valor);
 
         this.transacoes.add(new Transacao(descricao, valor, data, TipoTransacao.RECEITA, null, cartao.getNome()));
+    }
+
+    public void registrarGasto(String nomeCartao, double valor, String descricao, CategoriaDespesa categoria, LocalDate data) {
+        Cartao cartao = buscarCartaoPorNome(nomeCartao);
+        cartao.registrarGasto(valor, descricao, categoria, data);
+
+        Transacao transacao = new Transacao(
+                descricao,
+                valor,
+                data,
+                TipoTransacao.DESPESA,
+                categoria,
+                cartao.getNome()
+        );
+        this.transacoes.add(transacao);
     }
 
     public List<Cartao> listarCartoes() {
