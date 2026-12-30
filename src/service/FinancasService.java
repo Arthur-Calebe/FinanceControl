@@ -5,6 +5,7 @@ import domain.Transacao;
 import domain.enums.CategoriaDespesa;
 import domain.enums.TipoTransacao;
 import exception.ValorInvalidoException;
+import repository.TransacaoRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,7 +13,13 @@ import java.util.List;
 
 public class FinancasService {
     private final List<Cartao> cartoes = new ArrayList<>();
-    private final List<Transacao> transacoes = new ArrayList<>();
+    private final List<Transacao> transacoes;
+    private final TransacaoRepository transacaoRepository;
+
+    public FinancasService() {
+        this.transacaoRepository = new TransacaoRepository();
+        this.transacoes = this.transacaoRepository.carregarTodas();
+    }
 
     public void adicionarCartao(Cartao cartao){
         if (cartao == null){
@@ -34,7 +41,9 @@ public class FinancasService {
         Cartao cartao = buscarCartaoPorNome(nomeCartao);
         cartao.registrarReceita(valor);
 
-        this.transacoes.add(new Transacao(descricao, valor, data, TipoTransacao.RECEITA, null, cartao.getNome()));
+        Transacao transacao = new Transacao(descricao, valor, data, TipoTransacao.RECEITA, null, cartao.getNome());
+        this.transacoes.add(transacao);
+        this.transacaoRepository.salvar(transacao);
     }
 
     public void registrarGasto(String nomeCartao, double valor, String descricao, CategoriaDespesa categoria, LocalDate data) {
@@ -50,6 +59,7 @@ public class FinancasService {
                 cartao.getNome()
         );
         this.transacoes.add(transacao);
+        this.transacaoRepository.salvar(transacao);
     }
 
     public List<Cartao> listarCartoes() {

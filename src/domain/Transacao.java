@@ -65,4 +65,8 @@ public class Transacao {
     public String getNomeCartao() {
         return nomeCartao;
     }
+
+    public String getData() {
+        return String.valueOf(date);
+    }
 }

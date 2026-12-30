@@ -21,7 +21,6 @@ public class Main {
         FinancasService service = new FinancasService();
 
         int opcao = -1;
-
         while (opcao != 0) {
             exibirMenu();
             opcao = lerInteiro(scanner, "Escolha uma opção: ");
